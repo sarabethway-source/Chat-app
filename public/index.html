@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Users Online</h3>
+        </div>
+        <div class="user-list" id="userList">
+            <div class="user-item active" data-chat="public">
+                <div class="user-avatar">💬</div>
+                <div class="user-info">
+                    <div class="user-name">Public Chat</div>
+                    <div class="user-status">Everyone</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="mainContainer">
+        <div class="chat-header">
+            <div class="header-content">
+                <div class="title-section">
+                    <h1 id="chatTitle">Student Hub</h1>
+                    <p class="subtitle" id="chatSubtitle">Anyone with the link can join</p>
+                </div>
+                <div class="admin-section">
+                    <div class="coin-display" id="coinDisplay">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="#ffd700"/>
+                            <text x="12" y="16" text-anchor="middle" font-size="12" font-weight="bold" fill="#2d3748">$</text>
+                        </svg>
+                        <span id="coinCount">0</span>
+                    </div>
+                    <button id="gamesIcon" class="icon-button" title="Games (Coming Soon)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M6 11C6 8.17157 6 6.75736 6.87868 5.87868C7.75736 5 9.17157 5 12 5H15C17.8284 5 19.2426 5 20.1213 5.87868C21 6.75736 21 8.17157 21 11V13C21 15.8284 21 17.2426 20.1213 18.1213C19.2426 19 17.8284 19 15 19H12C9.17157 19 7.75736 19 6.87868 18.1213C6 17.2426 6 15.8284 6 13V11Z" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="16" cy="11" r="1" fill="currentColor"/>
+                            <circle cx="18" cy="13" r="1" fill="currentColor"/>
+                            <path d="M9 11V13M8 12H10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                    <button id="learningMetricsBtn" class="icon-button" title="Learning Metrics">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M4 19.5C4 18.837 4.26339 18.2011 4.73223 17.7322C5.20107 17.2634 5.83696 17 6.5 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M6.5 2H20V22H6.5C5.83696 22 5.20107 21.7366 4.73223 21.2678C4.26339 20.7989 4 20.163 4 19.5V4.5C4 3.83696 4.26339 3.20107 4.73223 2.73223C5.20107 2.26339 5.83696 2 6.5 2V2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <button id="clearAllButton" class="icon-button clear-button" title="Clear All Messages (Admin Only)" style="display: none;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M3 6H21M19 6V20C19 21 18 22 17 22H7C6 22 5 21 5 20V6M8 6V4C8 3 9 2 10 2H14C15 2 16 3 16 4V6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <button id="settingsButton" class="icon-button" title="Settings">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="currentColor" stroke-width="2"/>
+                            <path d="M19.4 15C19.2669 15.3016 19.2272 15.6362 19.286 15.9606C19.3448 16.285 19.4995 16.5843 19.73 16.82L19.79 16.88C19.976 17.0657 20.1235 17.2863 20.2241 17.5291C20.3248 17.7719 20.3766 18.0322 20.3766 18.295C20.3766 18.5578 20.3248 18.8181 20.2241 19.0609C20.1235 19.3037 19.976 19.5243 19.79 19.71C19.6043 19.896 19.3837 20.0435 19.1409 20.1441C18.8981 20.2448 18.6378 20.2966 18.375 20.2966C18.1122 20.2966 17.8519 20.2448 17.6091 20.1441C17.3663 20.0435 17.1457 19.896 16.96 19.71L16.9 19.65C16.6643 19.4195 16.365 19.2648 16.0406 19.206C15.7162 19.1472 15.3816 19.1869 15.08 19.32C14.7842 19.4468 14.532 19.6572 14.3543 19.9255C14.1766 20.1938 14.0813 20.5082 14.08 20.83V21C14.08 21.5304 13.8693 22.0391 13.4942 22.4142C13.1191 22.7893 12.6104 23 12.08 23C11.5496 23 11.0409 22.7893 10.6658 22.4142C10.2907 22.0391 10.08 21.5304 10.08 21V20.91C10.0723 20.579 9.96512 20.258 9.77251 19.9887C9.5799 19.7194 9.31074 19.5143 9 19.4C8.69838 19.2669 8.36381 19.2272 8.03941 19.286C7.71502 19.3448 7.41568 19.4995 7.18 19.73L7.12 19.79C6.93425 19.976 6.71368 20.1235 6.47088 20.2241C6.22808 20.3248 5.96783 20.3766 5.705 20.3766C5.44217 20.3766 5.18192 20.3248 4.93912 20.2241C4.69632 20.1235 4.47575 19.976 4.29 19.79C4.10405 19.6043 3.95653 19.3837 3.85588 19.1409C3.75523 18.8981 3.70343 18.6378 3.70343 18.375C3.70343 18.1122 3.75523 17.8519 3.85588 17.6091C3.95653 17.3663 4.10405 17.1457 4.29 16.96L4.35 16.9C4.58054 16.6643 4.73519 16.365 4.794 16.0406C4.85282 15.7162 4.81312 15.3816 4.68 15.08C4.55324 14.7842 4.34276 14.532 4.07447 14.3543C3.80618 14.1766 3.49179 14.0813 3.17 14.08H3C2.46957 14.08 1.96086 13.8693 1.58579 13.4942C1.21071 13.1191 1 12.6104 1 12.08C1 11.5496 1.21071 11.0409 1.58579 10.6658C1.96086 10.2907 2.46957 10.08 3 10.08H3.09C3.42099 10.0723 3.742 9.96512 4.0113 9.77251C4.28059 9.5799 4.48572 9.31074 4.6 9C4.73312 8.69838 4.77282 8.36381 4.714 8.03941C4.65519 7.71502 4.50054 7.41568 4.27 7.18L4.21 7.12C4.02405 6.93425 3.87653 6.71368 3.77588 6.47088C3.67523 6.22808 3.62343 5.96783 3.62343 5.705C3.62343 5.44217 3.67523 5.18192 3.77588 4.93912C3.87653 4.69632 4.02405 4.47575 4.21 4.29C4.39575 4.10405 4.61632 3.95653 4.85912 3.85588C5.10192 3.75523 5.36217 3.70343 5.625 3.70343C5.88783 3.70343 6.14808 3.75523 6.39088 3.85588C6.63368 3.95653 6.85425 4.10405 7.04 4.29L7.1 4.35C7.33568 4.58054 7.63502 4.73519 7.95941 4.794C8.28381 4.85282 8.61838 4.81312 8.92 4.68H9C9.29577 4.55324 9.54802 4.34276 9.72569 4.07447C9.90337 3.80618 9.99872 3.49179 10 3.17V3C10 2.46957 10.2107 1.96086 10.5858 1.58579C10.9609 1.21071 11.4696 1 12 1C12.5304 1 13.0391 1.21071 13.4142 1.58579C13.7893 1.96086 14 2.46957 14 3V3.09C14.0013 3.41179 14.0966 3.72618 14.2743 3.99447C14.452 4.26276 14.7042 4.47324 15 4.6C15.3016 4.73312 15.6362 4.77282 15.9606 4.714C16.285 4.65519 16.5843 4.50054 16.82 4.27L16.88 4.21C17.0657 4.02405 17.2863 3.87653 17.5291 3.77588C17.7719 3.67523 18.0322 3.62343 18.295 3.62343C18.5578 3.62343 18.8181 3.67523 19.0609 3.77588C19.3037 3.87653 19.5243 4.02405 19.71 4.21C19.896 4.39575 20.0435 4.61632 20.1441 4.85912C20.2448 5.10192 20.2966 5.36217 20.2966 5.625C20.2966 5.88783 20.2448 6.14808 20.1441 6.39088C20.0435 6.63368 19.896 6.85425 19.71 7.04L19.65 7.1C19.4195 7.33568 19.2648 7.63502 19.206 7.95941C19.1472 8.28381 19.1869 8.61838 19.32 8.92V9C19.4468 9.29577 19.6572 9.54802 19.9255 9.72569C20.1938 9.90337 20.5082 9.99872 20.83 10H21C21.5304 10 22.0391 10.2107 22.4142 10.5858C22.7893 10.9609 23 11.4696 23 12C23 12.5304 22.7893 13.0391 22.4142 13.4142C22.0391 13.7893 21.5304 14 21 14H20.91C20.5882 14.0013 20.2738 14.0966 20.0055 14.2743C19.7372 14.452 19.5268 14.7042 19.4 15Z" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                    <button id="adminButton" class="icon-button" title="Admin Access">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="currentColor" stroke-width="2"/>
+                            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div id="adminPanel" class="admin-panel">
+                <input type="password" id="adminCodeInput" placeholder="Enter admin code..." maxlength="20">
+                <button id="adminLoginButton">Login</button>
+                <button id="adminCancelButton" class="cancel-btn">Cancel</button>
+            </div>
+        </div>
+
+        <div class="messages-container" id="messages">
+            <div class="welcome-message">
+                <div class="welcome-icon">🏠</div>
+                <h2>Welcome to the Student Hub</h2>
+                <p>Share this link to invite others to chat</p>
+            </div>
+        </div>
+        
+        <!-- Learning Metrics Embedded View -->
+        <div class="embedded-iframe-container" id="embeddedLearningMetrics" style="display: none;">
+            <div class="embedded-iframe-header">
+                <span>Learning Metrics</span>
+                <div class="iframe-controls">
+                    <button id="fullscreenBtn" class="iframe-control-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path d="M8 3H5C4.46957 3 3.96086 3.21071 3.58579 3.58579C3.21071 3.96086 3 4.46957 3 5V8M21 8V5C21 4.46957 20.7893 3.96086 20.4142 3.58579C20.0391 3.21071 19.5304 3 19 3H16M16 21H19C19.5304 21 20.0391 20.7893 20.4142 20.4142C20.7893 20.0391 21 19.5304 21 19V16M3 16V19C3 19.5304 3.21071 20.0391 3.58579 20.4142C3.96086 20.7893 4.46957 21 5 21H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <button id="closeEmbeddedMetrics" class="iframe-control-btn">×</button>
+                </div>
+            </div>
+            <iframe id="embeddedMetricsFrame" src="https://alpha.timeback.com/app" frameborder="0"></iframe>
+        </div>
+        
+        <!-- Gaming View (Tank/Shop) -->
+        <div class="embedded-iframe-container" id="gamingView" style="display: none;">
+            <div class="embedded-iframe-header">
+                <div class="tab-switcher">
+                    <button class="tab-btn active" data-game-tab="tank">Tank</button>
+                    <button class="tab-btn" data-game-tab="shop">Shop</button>
+                </div>
+                <button id="closeGamingView" class="iframe-control-btn">×</button>
+            </div>
+            <div class="gaming-content">
+                <!-- Tank Tab -->
+                <div id="tankViewTab" class="game-view-tab" style="position: relative;">
+                    <img src="tank.png" alt="Your Tank" style="width: 100%; height: 100%; object-fit: contain; position: absolute; top: 0; left: 0;">
+                    <button class="tank-inventory-btn" id="tankInventoryBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/>
+                            <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <span>Inventory</span>
+                    </button>
+                </div>
+                
+            <!-- Shop Tab -->
+            <div id="shopViewTab" class="game-view-tab" style="display: none;">
+                <div class="shop-container">
+                    <h2 style="color: #2d3748; margin-bottom: 20px; text-align: center;">🛒 Tank Shop</h2>
+                    <div class="shop-items">
+                        <div class="shop-item" data-item="pufferfish">
+                            <img src="fish-right.png" alt="Pufferfish" class="shop-item-image">
+                            <div class="shop-item-info">
+                                <div class="shop-item-name">Pufferfish</div>
+                                <div class="shop-item-price">
+                                    <span class="price-value" id="pufferfish-price">25</span> 💰
+                                    <button class="edit-price-btn" id="edit-pufferfish-price" style="display: none;">✏️</button>
+                                </div>
+                            </div>
+                            <button class="shop-buy-btn" onclick="purchaseItem('pufferfish', 25, 'Pufferfish', 'fish-right.png')">Buy</button>
+                        </div>
+                        <div class="shop-item" data-item="bluefish">
+                            <img src="fish2-right.png" alt="Blue Tang Fish" class="shop-item-image">
+                            <div class="shop-item-info">
+                                <div class="shop-item-name">Blue Tang Fish</div>
+                                <div class="shop-item-price">
+                                    <span class="price-value" id="bluefish-price">30</span> 💰
+                                    <button class="edit-price-btn" id="edit-bluefish-price" style="display: none;">✏️</button>
+                                </div>
+                            </div>
+                            <button class="shop-buy-btn" onclick="purchaseItem('bluefish', 30, 'Blue Tang Fish', 'fish2-right.png')">Buy</button>
+                        </div>
+                        <div class="shop-item" data-item="plant">
+                            <img src="plant.png" alt="Aquarium Plant" class="shop-item-image">
+                            <div class="shop-item-info">
+                                <div class="shop-item-name">Aquarium Plant</div>
+                                <div class="shop-item-price">
+                                    <span class="price-value" id="plant-price">20</span> 💰
+                                    <button class="edit-price-btn" id="edit-plant-price" style="display: none;">✏️</button>
+                                </div>
+                            </div>
+                            <button class="shop-buy-btn" onclick="purchaseItem('plant', 20, 'Aquarium Plant', 'plant.png')">Buy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+
+        <div class="input-container">
+            <div class="username-display" id="usernameDisplay">
+                <span id="currentUsername"></span>
+                <button id="changeNameButton" class="text-button">Change name</button>
+            </div>
+            <div class="username-input-wrapper" id="usernameWrapper">
+                <input type="text" id="usernameInput" placeholder="Enter your name..." maxlength="20">
+            </div>
+            <div class="message-input-wrapper">
+                <button id="gamesButton" class="games-btn" title="Send a game">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <input type="text" id="messageInput" placeholder="Type your message..." maxlength="500" disabled>
+                <button id="emojiButton" class="emoji-btn" title="Add emoji">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="8" cy="9" r="1.5" fill="currentColor"/>
+                        <circle cx="16" cy="9" r="1.5" fill="currentColor"/>
+                        <path d="M8 14C8 14 9.5 16 12 16C14.5 16 16 14 16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <button id="sendButton" disabled>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 8L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Emoji Picker -->
+            <div class="emoji-picker" id="emojiPicker">
+                <div class="emoji-picker-header">
+                    <span class="emoji-category active" data-category="smileys">😊</span>
+                    <span class="emoji-category" data-category="animals">🐶</span>
+                    <span class="emoji-category" data-category="food">🍕</span>
+                    <span class="emoji-category" data-category="activities">⚽</span>
+                    <span class="emoji-category" data-category="objects">💡</span>
+                    <span class="emoji-category" data-category="symbols">❤️</span>
+                </div>
+                <div class="emoji-picker-content" id="emojiPickerContent">
+                    <!-- Emojis will be populated here -->
+                </div>
+            </div>
+            
+            <!-- Plus Menu (Games or Poll) -->
+            <div class="games-menu" id="gamesMenu">
+                <div class="games-header">
+                    <h4 id="plusMenuTitle">🎮 Mini Games</h4>
+                    <button id="closeGames" class="close-games-btn">×</button>
+                </div>
+                <div class="games-list" id="plusMenuList">
+                    <!-- Will be populated dynamically based on chat type -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Modal -->
+    <div class="game-modal" id="gameModal">
+        <div class="game-modal-content">
+            <div class="game-modal-header">
+                <h3 id="gameModalTitle">Game</h3>
+                <button id="closeGameModal" class="close-game-modal">×</button>
+            </div>
+            <div class="game-modal-body" id="gameModalBody">
+                <!-- Game content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Wordle Word Input Modal -->
+    <div class="game-modal" id="wordleWordModal">
+        <div class="game-modal-content" style="max-width: 400px;">
+            <div class="game-modal-header">
+                <h3>🟩 Create Wordle Game</h3>
+                <button id="closeWordleWordModal" class="close-game-modal">×</button>
+            </div>
+            <div class="game-modal-body">
+                <div class="wordle-word-creator">
+                    <p class="section-desc" style="text-align: center; margin-bottom: 20px;">
+                        Enter a 5-letter word for your friend to guess!
+                    </p>
+                    <input type="text" id="wordleWordInput" class="game-input" placeholder="Enter word..." maxlength="5" style="text-transform: uppercase; text-align: center; font-size: 24px; font-weight: 600; letter-spacing: 4px;">
+                    <button id="sendWordleWord" class="game-button" style="margin-top: 16px; width: 100%;">Create Game</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Poll Creator Modal -->
+    <div class="game-modal" id="pollModal">
+        <div class="game-modal-content">
+            <div class="game-modal-header">
+                <h3>📊 Create Poll</h3>
+                <button id="closePollModal" class="close-game-modal">×</button>
+            </div>
+            <div class="game-modal-body">
+                <div class="poll-creator">
+                    <div class="poll-form">
+                        <label>Poll Question</label>
+                        <input type="text" id="pollQuestion" class="game-input" placeholder="What's your question?" maxlength="200">
+                        
+                        <label style="margin-top: 16px;">Options</label>
+                        <div id="pollOptionsContainer">
+                            <div class="poll-option-row">
+                                <span class="option-number">1️⃣</span>
+                                <input type="text" class="poll-option-input" placeholder="Option 1" maxlength="100">
+                            </div>
+                            <div class="poll-option-row">
+                                <span class="option-number">2️⃣</span>
+                                <input type="text" class="poll-option-input" placeholder="Option 2" maxlength="100">
+                            </div>
+                        </div>
+                        
+                        <button id="addPollOption" class="add-option-btn">+ Add Option</button>
+                        <button id="sendPoll" class="game-button" style="margin-top: 16px; width: 100%;">Send Poll</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Updates/Tasks Panel -->
+    <div class="updates-panel" id="pomodoroPanel">
+        <div class="updates-header" id="pomodoroHeader">
+            <div class="tab-switcher">
+                <button class="tab-btn active" data-tab="updates">Updates</button>
+                <button class="tab-btn" data-tab="tasks">My Tasks</button>
+            </div>
+            <button id="editUpdatesBtn" class="icon-button" title="Manage" style="display: none;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M11 4H4C3.46957 4 2.96086 4.21071 2.58579 4.58579C2.21071 4.96086 2 5.46957 2 6V20C2 20.5304 2.21071 21.0391 2.58579 21.4142C2.96086 21.7893 3.46957 22 4 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V13M18.5 2.5C18.8978 2.1022 19.4374 1.87868 20 1.87868C20.5626 1.87868 21.1022 2.1022 21.5 2.5C21.8978 2.8978 22.1213 3.43739 22.1213 4C22.1213 4.56261 21.8978 5.1022 21.5 5.5L12 15L8 16L9 12L18.5 2.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="updates-content" id="updatesTab">
+            <div class="current-session" id="pomodoroSection">
+                <div class="pomodoro-header">Pomodoro Timer</div>
+                <div class="session-name" id="currentSessionName">Loading...</div>
+                <div class="session-timer" id="sessionTimer">--:--</div>
+                <div class="session-progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <div class="session-next" id="nextSession">Next: --</div>
+            </div>
+            
+            <div class="schedule-section" id="scheduleSection" style="display: none;">
+                <div class="schedule-day" id="scheduleDay">Today's Schedule</div>
+                <div class="schedule-list" id="scheduleList">
+                    <!-- Schedule items will be populated here -->
+                </div>
+            </div>
+            
+            <div class="reminders-section" id="remindersSection">
+                <div class="reminders-header">
+                    <span>Reminders</span>
+                    <button id="addReminderBtn" class="add-reminder-btn" style="display: none;">+</button>
+                </div>
+                <div class="reminders-list" id="remindersList">
+                    <!-- Reminders will be populated here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="updates-content" id="tasksTab" style="display: none;">
+            <div class="tasks-header">
+                <span>My Tasks</span>
+                <button id="addTaskBtn" class="add-reminder-btn">+</button>
+            </div>
+            <div class="tasks-list" id="tasksList">
+                <!-- Tasks will be populated here -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Task Modal -->
+    <div class="game-modal" id="taskModal">
+        <div class="game-modal-content" style="max-width: 400px;">
+            <div class="game-modal-header">
+                <h3>Add Task</h3>
+                <button id="closeTaskModal" class="close-game-modal">×</button>
+            </div>
+            <div class="game-modal-body">
+                <div class="reminder-form">
+                    <label>Task Description</label>
+                    <input type="text" id="taskText" class="game-input" placeholder="What do you need to do?" maxlength="100">
+                    <div id="adminTaskOptions" style="display: none; margin-top: 12px;">
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                            <input type="checkbox" id="taskGivesCoins" style="width: 18px; height: 18px;">
+                            <span style="color: #2d3748; font-size: 14px;">Reward with coins (5 coins)</span>
+                        </label>
+                    </div>
+                    <button id="saveTask" class="game-button" style="margin-top: 16px; width: 100%;">Add Task</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Reminder Modal -->
+    <div class="game-modal" id="reminderModal">
+        <div class="game-modal-content" style="max-width: 400px;">
+            <div class="game-modal-header">
+                <h3>Add Reminder</h3>
+                <button id="closeReminderModal" class="close-game-modal">×</button>
+            </div>
+            <div class="game-modal-body">
+                <div class="reminder-form">
+                    <label>Reminder Text</label>
+                    <input type="text" id="reminderText" class="game-input" placeholder="Enter reminder..." maxlength="100">
+                    <button id="saveReminder" class="game-button" style="margin-top: 16px; width: 100%;">Add Reminder</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Learning Metrics Fullscreen Modal -->
+    <div class="iframe-modal" id="learningMetricsFullscreen">
+        <div class="iframe-header">
+            <h3>Learning Metrics</h3>
+            <button id="exitFullscreen" class="close-iframe-btn">Exit Fullscreen</button>
+        </div>
+        <iframe src="https://alpha.timeback.com/app" frameborder="0"></iframe>
+    </div>
+
+    <!-- Purchase Confirmation Modal -->
+    <div class="game-modal" id="purchaseModal">
+        <div class="game-modal-content" style="max-width: 400px;">
+            <div class="game-modal-header">
+                <h3>Confirm Purchase</h3>
+                <button id="closePurchaseModal" class="close-game-modal">×</button>
+            </div>
+            <div class="game-modal-body">
+                <div style="text-align: center;">
+                    <img id="purchaseItemImage" src="" alt="" style="width: 120px; height: auto; margin: 20px auto;">
+                    <h3 id="purchaseItemName" style="color: #2d3748; margin-bottom: 12px;"></h3>
+                    <div style="font-size: 20px; color: #5b8fd1; font-weight: 700; margin-bottom: 20px;">
+                        <span id="purchaseItemCost"></span> 💰
+                    </div>
+                    <p style="color: #718096; margin-bottom: 20px;">Are you sure you want to purchase this item?</p>
+                    <div style="display: flex; gap: 12px;">
+                        <button id="confirmPurchase" class="game-button" style="flex: 1;">Purchase</button>
+                        <button onclick="document.getElementById('purchaseModal').classList.remove('active')" class="upload-btn" style="flex: 1;">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Tank Inventory Modal -->
+    <div class="game-modal" id="tankInventoryModal">
+        <div class="game-modal-content" style="max-width: 500px;">
+            <div class="game-modal-header">
+                <h3>Tank Inventory</h3>
+                <button id="closeTankInventory" class="close-game-modal">×</button>
+            </div>
+            <div class="game-modal-body">
+                <p style="color: #718096; text-align: center; margin-bottom: 16px; font-size: 14px;">
+                    Click items to show/hide them in your tank
+                </p>
+                <div class="inventory-grid" id="inventoryGrid">
+                    <!-- Inventory items will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add XP Modal -->
+    <div class="game-modal" id="addXpModal">
+        <div class="game-modal-content" style="max-width: 400px;">
+            <div class="game-modal-header">
+                <h3>Manage XP</h3>
+                <button id="closeAddXp" class="close-game-modal">×</button>
+            </div>
+            <div class="game-modal-body">
+                <div style="text-align: center;">
+                    <label style="color: #718096; font-size: 14px; margin-bottom: 12px; display: block;">Enter XP amount</label>
+                    <input type="number" id="xpInput" class="game-input" placeholder="Enter XP amount..." min="1" style="text-align: center; font-size: 20px; margin-bottom: 16px;">
+                    <div style="display: flex; gap: 12px;">
+                        <button id="confirmAddXp" class="game-button" style="flex: 1; background: linear-gradient(135deg, #10b981 0%, #6ee7b7 100%) !important;">Add XP</button>
+                        <button id="confirmSubtractXp" class="game-button" style="flex: 1; background: linear-gradient(135deg, #fca5a5 0%, #fecaca 100%) !important;">Remove XP</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Not Enough Coins Modal -->
+    <div class="game-modal" id="notEnoughCoinsModal">
+        <div class="game-modal-content" style="max-width: 400px;">
+            <div class="game-modal-header">
+                <h3>Not Enough Coins</h3>
+                <button id="closeNotEnoughCoins" class="close-game-modal">×</button>
+            </div>
+            <div class="game-modal-body">
+                <div style="text-align: center;">
+                    <div style="font-size: 64px; margin: 20px 0;">😢</div>
+                    <h3 style="color: #ef4444; margin-bottom: 12px;">Insufficient Coins!</h3>
+                    <p style="color: #718096; margin-bottom: 16px;">
+                        You need <strong id="coinsNeeded"></strong> 💰 but only have <strong id="coinsHave"></strong> 💰
+                    </p>
+                    <div style="background: rgba(125, 179, 232, 0.1); padding: 16px; border-radius: 12px; margin-bottom: 20px;">
+                        <p style="color: #2d3748; font-size: 14px;">💡 Complete daily goals to earn more coins!</p>
+                    </div>
+                    <button onclick="document.getElementById('notEnoughCoinsModal').classList.remove('active')" class="game-button" style="width: 100%;">Got It</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- XP Tracker Panel -->
+    <div class="xp-panel">
+        <div class="xp-content">
+            <div class="xp-label">XP</div>
+            <div class="xp-amount" id="xpAmount">0</div>
+            <div class="xp-progress-bar">
+                <div class="xp-progress-fill" id="xpProgressFill"></div>
+            </div>
+        </div>
+        <button class="xp-add-btn" id="addXpBtn">+</button>
+    </div>
+
+    <div class="settings-panel" id="settingsPanel">
+        <div class="settings-header">
+            <h3>Customize</h3>
+            <button id="closeSettings" class="close-btn">×</button>
+        </div>
+        <div class="settings-content">
+            <!-- Username -->
+            <div class="settings-section">
+                <h4>Username</h4>
+                <div class="username-settings">
+                    <div class="current-username-display">
+                        <span id="settingsUsername">Guest</span>
+                    </div>
+                    <button id="changeNameFromSettings" class="upload-btn">Change Name</button>
+                </div>
+            </div>
+            
+            <!-- Profile Picture -->
+            <div class="settings-section">
+                <h4>Profile Picture</h4>
+                <div class="profile-pic-selector">
+                    <div class="current-profile-pic" id="currentProfilePic">
+                        <span id="profilePicPreview">?</span>
+                    </div>
+                    <input type="file" id="profilePicInput" accept="image/*" style="display: none;">
+                    <button onclick="document.getElementById('profilePicInput').click()" class="upload-btn">Upload Image</button>
+                    <button id="clearProfilePic" class="clear-btn">Clear</button>
+                </div>
+            </div>
+
+            <!-- Theme Colors -->
+            <div class="settings-section">
+                <h4>Theme Color</h4>
+                <div class="color-picker-grid">
+                    <div class="color-option" data-theme="blue" style="background: linear-gradient(135deg, #7db3e8 0%, #a8d5ff 100%)"></div>
+                    <div class="color-option" data-theme="purple" style="background: linear-gradient(135deg, #b794f6 0%, #d4b5ff 100%)"></div>
+                    <div class="color-option" data-theme="green" style="background: linear-gradient(135deg, #6ee7b7 0%, #a7f3d0 100%)"></div>
+                    <div class="color-option" data-theme="pink" style="background: linear-gradient(135deg, #f9a8d4 0%, #fcc9e5 100%)"></div>
+                    <div class="color-option" data-theme="orange" style="background: linear-gradient(135deg, #fbbf24 0%, #fde68a 100%)"></div>
+                    <div class="color-option" data-theme="red" style="background: linear-gradient(135deg, #fca5a5 0%, #fecaca 100%)"></div>
+                </div>
+            </div>
+
+            <!-- Chat Background -->
+            <div class="settings-section">
+                <h4>Chat Background</h4>
+                <p class="section-desc">For: <strong id="bgChatName">Public Chat</strong></p>
+                <div class="bg-options">
+                    <button class="bg-btn" data-bg="default">Default</button>
+                    <button class="bg-btn" data-bg="gradient1">Gradient 1</button>
+                    <button class="bg-btn" data-bg="gradient2">Gradient 2</button>
+                    <button class="bg-btn" data-bg="gradient3">Gradient 3</button>
+                    <button class="bg-btn" data-bg="pattern">Pattern</button>
+                </div>
+                <div class="upload-bg-section">
+                    <input type="file" id="bgImageInput" accept="image/*" style="display: none;">
+                    <button onclick="document.getElementById('bgImageInput').click()" class="upload-btn">Upload Custom Background</button>
+                    <button id="clearBg" class="clear-btn">Clear Background</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
